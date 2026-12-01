@@ -102,11 +102,12 @@ modules:
 
   # cquarry — the canonical Calibre metadata.db layer hermitage reads
   # everything database-shaped through; there is no hand-rolled DB access
-  # in this tree. The dev dependency tracks @main, but a Flatpak build
-  # must be reproducible, so the manifest pins an exact commit and the
-  # pin is bumped deliberately with each cquarry release. Standing rule
+  # in this tree. The dev dependency is a PyPI floor (pyproject; CI
+  # additionally tests @main explicitly), but a Flatpak build must be
+  # reproducible, so the manifest pins an exact commit. Standing rule
   # (cquarry roadmap, 2026-08-30): any cquarry roadmap item that affects
-  # Hermitage bumps this pin in the same release as its consumer sync.
+  # Hermitage bumps this pin in the same release as its consumer sync,
+  # whenever a compatible (3.13) tag exists to pin.
   # cquarry builds with hatchling, which the SDK does not ship, so the
   # wheel set below is installed first (pure wheels, --no-index, pinned
   # by sha256 for offline builds; tomli is only needed below Python 3.11
@@ -155,6 +156,12 @@ modules:
         # 1.28.3 line, the cover.jpg-only contract 1.8.7's docs record; the
         # 3.13 floor for this runtime's Python, recorded decision #81 + the
         # 2026-10-02 pip-floor decision; tag verbatim-verified)
+        #
+        # Parked here deliberately (2026-12-01, issues #2/#3): every main
+        # tag since v1.9.0 is requires-python >=3.14 and cannot build on
+        # this runtime's 3.13, so the standing bump-with-each-release rule
+        # applies only when cquarry ships a new compat-py313 tag. Dev/PyPI
+        # installs carry the >=1.29.6 floor via pyproject instead.
 
   # Hermitage itself + its desktop / icon / metainfo data files.
   - name: hermitage

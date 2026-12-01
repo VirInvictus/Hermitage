@@ -1,4 +1,60 @@
 # Hermitage — Patch Notes
+## v1.8.9 (2026-12-01)
+
+### The cquarry floor: >=1.29.9, declared on PyPI at last
+
+Hermitage's cquarry dependency stops being an unpinned git URL and
+becomes a plain PyPI floor, `cquarry >= 1.29.9` (issues #2, #3). PEP
+508 forbids combining a direct URL with version specifiers, so the old
+`cquarry @ git+...` line could not carry a floor at all and every
+fresh install silently tracked main tip; the new shape is the rest of
+the workspace's convention (CalibreQuarry pins >=1.29.5, bindery-cli
+declares ranges). Dev installs now resolve the data layer from PyPI
+(1.31.0 today) and a guard test pins the floor so it cannot regress.
+No Hermitage code changed; the only suite diff is the fixture truth
+fix below, which is itself why the floor is 1.29.9 rather than the
+1.29.6 issue #3 guessed.
+
+- **Search and read fidelity ride along.** The floor lands cquarry's
+  1.29.3-1.29.9 read-side fixes Hermitage's views surface directly:
+  quoted operands keep their operator prefix (`title:~"foo bar"`,
+  `tags:="Sci Fi"`, `pubdate:>"2020-01-01"` used to split into an
+  implicit AND against `all:` and match nothing), integer id compares
+  are exact past 2^53, absolute-date overflow raises `ParseException`
+  per the documented error contract instead of a raw `OverflowError`,
+  and empty stored VL/saved-search expressions follow upstream's real
+  shapes. The 1.29.3 line also removes the categories sidebar and
+  export per-book query loops on large libraries and makes per-book
+  link maps per-value (each value maps to its own stored URL; unlinked
+  values are omitted; the one observable return-shape change, and it
+  is the fix). The 1.29.9 read-parity wave (#34/#25) lands the
+  highlighted_text decoder fix below and piped-stored comma authors
+  answering on every read surface (`authors:="Last, First"`,
+  categories, facets, link maps).
+- **The annotation fixture carries the real payload key, and that is
+  why the floor is 1.29.9.** cquarry #34.1 (first in v1.29.9) fixed
+  `get_annotations_decoded` to read a highlight's passage from
+  `highlighted_text`, the key upstream Calibre actually writes (the
+  old bare `text` probe read None on every real highlight).
+  Hermitage's fixture had been writing `{"text": ...}`, which passed
+  only while the decoder still had the probe; on 1.29.9+ it correctly
+  returns None, so the fixture now stores the real shape. There is no
+  payload key that decodes on both sides of that wave, so a suite
+  green on every version the floor admits needs 1.29.9; verified by
+  running the suite against cquarry 1.29.9 and 1.31.0 both.
+- **The Flatpak pin parks at v1.28.3+py313.1, deliberately.** Every
+  main tag since v1.9.0 declares requires-python >=3.14 and cannot
+  build on the GNOME 50 runtime's Python 3.13, so the standing
+  bump-with-each-cquarry-release rule applies only when a new
+  compat-py313 tag exists; the manifest comment records the park. The
+  manifest's Hermitage source tag stays at v1.8.8: nothing in this
+  release changes packaging. CI is unaffected either way: the workflow
+  installs cquarry main explicitly before `pip install .`, so it still
+  tests main tip.
+- **New guard: `TestCquarryFloor`.** Asserts the pyproject dependency
+  is a plain PyPI specifier with a floor >=1.29.9 and no direct URL;
+  both failure modes were proven against the pre-fix tree.
+
 ## v1.8.8 (2026-11-01)
 
 ### The Flatpak carries the 1.28.3 contract: the compat sync landed

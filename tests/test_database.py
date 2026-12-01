@@ -216,10 +216,14 @@ class _FixtureBase(unittest.TestCase):
             "INSERT INTO preferences(key, val) VALUES ('virt_libs_order', ?)",
             (json.dumps({"Fantasy": 0}),),
         )
+        # Highlights carry the passage under `highlighted_text` -- the real
+        # upstream payload key (cquarry #34.1 fixed the decoder to read it;
+        # the bare `text` probe here used to mask that by never matching a
+        # real highlight).
         conn.execute(
             "INSERT INTO annotations VALUES"
             " (1, 1, 'EPUB', 'local', 'reader', '2026-01-02T00:00:00',"
-            "  'a1', 'highlight', '{\"text\": \"wise\"}')"
+            "  'a1', 'highlight', '{\"highlighted_text\": \"wise\"}')"
         )
         conn.execute(
             "INSERT INTO last_read_positions (book, format, user, device, cfi, epoch, pos_frac) VALUES"

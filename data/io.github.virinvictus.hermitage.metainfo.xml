@@ -107,6 +107,16 @@
   </screenshots>
 
   <releases>
+    <release version="1.8.9" date="2026-12-01">
+      <description>
+        <p>The cquarry dependency is now a declared PyPI floor
+        (&gt;= 1.29.9) instead of an unpinned git URL, so installs get
+        the 1.29.x search-fidelity and read-parity fixes: quoted search
+        operands keep their operator, integer id compares are exact,
+        and highlight passages render from Calibre's real
+        highlighted_text payload key. No application code changed.</p>
+      </description>
+    </release>
     <release version="1.8.8" date="2026-11-01">
       <description>
         <p>The Flatpak build now pins cquarry v1.28.3+py313.1 (the
