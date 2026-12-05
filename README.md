@@ -36,17 +36,17 @@ Calibre is the gold standard for ebook management, but its UI is built for libra
 
 ## Development & Setup
 
-**Python 3.13+** (3.14 recommended for dev installs: the [cquarry](https://github.com/VirInvictus/cquarry) data layer resolves from PyPI there, while the Flatpak pins cquarry's compat-py313 branch for the GNOME 50 runtime). GTK 4.22+ is also required.
+Install from the checkout with **Python 3.14+** and GTK 4.22+. The install resolves [cquarry](https://github.com/VirInvictus/cquarry) 1.32.0 or later from PyPI.
 
 ```bash
-# Install dependencies
-pip install PyGObject Pillow PyYAML cquarry
+# Install Hermitage and its dependencies
+python -m pip install -e .
 
 # Run first-run wizard
 python -m hermitage
 ```
 
-A Flatpak manifest (`data/io.github.virinvictus.hermitage.yml`, GNOME 50 runtime) ships in the repo; it bundles its own pinned cquarry, and Flathub submission is planned.
+A Flatpak manifest (`data/io.github.virinvictus.hermitage.yml`) ships in the repo. It bundles `cquarry 1.28.3+py313.1` for the GNOME 50 runtime's Python 3.13. Flathub submission is planned.
 
 ### Library verification
 
@@ -68,11 +68,7 @@ Top-level categories appear as cards. Mid-level branches appear as labeled subse
 
 ## Requirements
 
-**Python 3.13+** (see the note under Development & Setup) with:
-
-```
-pip install PyGObject Pillow PyYAML cquarry
-```
+**Python 3.14+** for pip installs. See Development & Setup for the Python 3.13 Flatpak.
 
 **System libraries:**
 

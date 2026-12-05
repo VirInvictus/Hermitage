@@ -437,11 +437,10 @@ GUI, capability not UI clone. Everything Hermitage ships in-domain is already
 engine-backed through cquarry (the same query returns the same set as Calibre by
 construction), so the lane's open work is small and named:
 
-- [ ] **The pip-floor decision** (the compat-pin section above, item 2) is the
-      program's first Hermitage item: the Flatpak build stops at Hermitage's own
-      `requires-python >=3.14` while cquarry's half is verified end to end. Deciding
-      it (and cutting the forward-only tag) unblocks the reproducible-install story
-      for the whole program.
+- [x] **Python installation floors.** v1.8.6 (2026-10-02) set Hermitage's
+      code floor to Python 3.13. v1.8.8 (2026-11-01) verified the Flatpak
+      build with the 3.13 compat pin. v1.8.10 (2026-12-05) raised the PyPI
+      cquarry floor to 1.32.0 for Python 3.14+ installs (issue #4).
 - [ ] **`content:` full-text search UI** (Phase 17 slot, now committed): the cquarry
       read ships in the pinned 1.18.0 and is called nowhere; the one Calibre-GUI
       parity feature sitting unused.

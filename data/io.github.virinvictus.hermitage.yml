@@ -161,7 +161,7 @@ modules:
         # tag since v1.9.0 is requires-python >=3.14 and cannot build on
         # this runtime's 3.13, so the standing bump-with-each-release rule
         # applies only when cquarry ships a new compat-py313 tag. Dev/PyPI
-        # installs carry the >=1.29.9 floor via pyproject instead.
+        # installs use the cquarry floor declared in pyproject.toml.
 
   # Hermitage itself + its desktop / icon / metainfo data files.
   - name: hermitage

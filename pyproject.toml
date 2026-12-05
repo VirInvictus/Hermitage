@@ -24,10 +24,10 @@ dependencies = [
     "PyYAML >= 6.0",
     # Plain PyPI floor (workspace convention; PEP 508 forbids a version
     # specifier on a `@ git+` direct URL, so the old unpinned URL line could
-    # not carry one). CI installs cquarry main explicitly before
-    # `pip install .`, and the Flatpak vendors the compat-py313 branch with
-    # --no-deps, so neither channel reads this line.
-    "cquarry >= 1.29.9",
+    # not carry one). CI preinstalls cquarry main before `pip install .`.
+    # The Flatpak vendors the compat-py313 branch and skips dependency
+    # resolution with --no-deps.
+    "cquarry >= 1.32.0",
 ]
 
 [project.scripts]

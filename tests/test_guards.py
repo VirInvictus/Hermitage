@@ -83,19 +83,10 @@ def _has_application_kwarg(call: ast.Call) -> bool:
 class TestCquarryFloor(unittest.TestCase):
     """The pyproject cquarry dependency is a plain PyPI floor, not a git URL.
 
-    2026-12-01 (v1.8.9, issues #2/#3): the dependency moved from an unpinned
-    `cquarry @ git+...` direct URL to a `>=` specifier, matching the rest of
-    the workspace (CalibreQuarry, bindery-cli). PEP 508 forbids combining a
-    direct URL with version specifiers, so the old line could not carry a
-    floor at all and every fresh install silently tracked main tip. The
-    floor itself is 1.29.9, not 1.29.6 as issue #3 guessed: cquarry's
-    #34.1 decoder fix (highlights read the real upstream
-    `highlighted_text` payload key) first shipped in v1.29.9, and this
-    suite's annotation fixture carries the real key, so 1.29.6-1.29.8
-    cannot run this tree truthfully. The Flatpak and CI are unaffected by
-    shape: the manifest installs with --no-deps (cquarry vendored from the
-    compat branch) and CI installs cquarry main explicitly before
-    `pip install .`.
+    v1.8.9 switched from an unpinned git URL to a PyPI requirement
+    (issues #2 and #3). v1.8.10 raises the minimum to 1.32.0 (issue #4).
+    The Flatpak vendors its Python 3.13 build and installs Hermitage with
+    --no-deps. CI installs cquarry main before `pip install .`.
     """
 
     def _cquarry_requirement(self) -> str:
@@ -104,7 +95,7 @@ class TestCquarryFloor(unittest.TestCase):
         data = tomllib.loads((_REPO / "pyproject.toml").read_text())
         deps = data["project"]["dependencies"]
         # The canonical name is everything before any specifier/extras:
-        # "cquarry >= 1.29.9", "cquarry>=1.29.9", and "cquarry[x]" all
+        # "cquarry >= 1.32.0", "cquarry>=1.32.0", and "cquarry[x]" all
         # extract as "cquarry".
         found = [
             d
@@ -127,16 +118,15 @@ class TestCquarryFloor(unittest.TestCase):
             f"found a direct-URL requirement: {req!r}",
         )
 
-    def test_floor_is_at_least_1_29_9(self):
+    def test_floor_is_at_least_1_32_0(self):
         req = self._cquarry_requirement()
         match = re.search(r">=\s*(\d+)\.(\d+)(?:\.(\d+))?", req)
         self.assertIsNotNone(match, f"cquarry requirement carries no >= floor: {req!r}")
         major, minor, patch = (int(g or 0) for g in match.groups())
         self.assertGreaterEqual(
             (major, minor, patch),
-            (1, 29, 9),
-            f"cquarry floor regressed below 1.29.9 (the #34.1 highlighted_text "
-            f"decoder fix): {req!r}",
+            (1, 32, 0),
+            f"cquarry floor regressed below 1.32.0: {req!r}",
         )
 
 

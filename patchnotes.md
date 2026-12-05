@@ -1,4 +1,15 @@
 # Hermitage — Patch Notes
+## v1.8.10 (2026-12-05)
+
+### cquarry 1.32.0 minimum for pip installs
+
+Pip installs now require `cquarry >= 1.32.0` (issue #4). This includes
+cquarry's faster library reads and search evaluation from 1.30.0 and its
+support for searching composite custom columns from 1.32.0. The dependency
+guard checks the new minimum, and pip resolves cquarry on Python 3.14 or later.
+
+The GNOME 50 Flatpak bundles `cquarry 1.28.3+py313.1` for Python 3.13.
+
 ## v1.8.9 (2026-12-01)
 
 ### The cquarry floor: >=1.29.9, declared on PyPI at last
