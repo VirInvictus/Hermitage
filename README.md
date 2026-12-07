@@ -36,6 +36,8 @@ Calibre is the gold standard for ebook management, but its UI is built for libra
 
 ## Development & Setup
 
+For normal source installations, use Python 3.14+ to resolve cquarry from PyPI. Hermitage itself remains Python 3.13-compatible for the GNOME 50 Flatpak, which vendors the cquarry compatibility branch. The Python 3.13 runtime floor does not imply that a plain PyPI dependency installation works on 3.13.
+
 Install from the checkout with **Python 3.14+** and GTK 4.22+. The install resolves [cquarry](https://github.com/VirInvictus/cquarry) 1.32.0 or later from PyPI.
 
 ```bash
