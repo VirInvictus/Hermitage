@@ -5,10 +5,18 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     name: ruff + tests
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     # Hermitage needs PyGObject >= 3.54, which builds against girepository-2.0.
     # Ubuntu runners package girepository-1.0 only; Fedora carries girepository-2.0
     # (in glib2-devel) and matches the project's real GTK 4.22 target. Same
@@ -29,7 +37,7 @@ jobs:
             cairo-gobject-devel \
             pkgconf-pkg-config
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Create venv and install ruff + project
         # A venv sidesteps Fedora's PEP 668 external-management guard. PyGObject
