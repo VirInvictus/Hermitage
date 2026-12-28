@@ -26,8 +26,10 @@ dependencies = [
     # specifier on a `@ git+` direct URL, so the old unpinned URL line could
     # not carry one). CI preinstalls cquarry main before `pip install .`.
     # The Flatpak vendors the compat-py313 branch and skips dependency
-    # resolution with --no-deps.
-    "cquarry >= 1.32.0",
+    # resolution with --no-deps. Floor >= 2.19.2 (#13 + #15): the
+    # clean-hierarchy tag_rollup/search rule and the parity surfaces the
+    # genre separator threading (#12) reads.
+    "cquarry >= 2.19.2",
 ]
 
 [project.scripts]
