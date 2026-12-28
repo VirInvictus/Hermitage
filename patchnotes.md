@@ -1,5 +1,24 @@
 # Hermitage — Patch Notes
-## v1.8.10 (2026-12-05)
+
+## v1.9.0 (2026-12-28)
+
+### The separator-aware genre browser and the 2.19.2 floor (#12, #13, #15)
+
+The genre browser now follows the library's own tags hierarchy
+separator (cquarry >= 2.12.0's `get_hierarchy_separators()`): the tree
+split, `tag_rollup(sep=)` subtree totals, the child-path joins, and the
+click-through queries all agree on it. Libraries on the default dot
+see nothing change; a library configuring a non-dot separator gets a
+correct genre tree and working click-throughs for the first time.
+
+`cquarry >= 2.19.2` is the new pip floor (#13's `>=2.18.0` ask and
+#15's dev/CI `>=2.19.2` ask land as one line): the clean-hierarchy
+tag_rollup/search rule and every parity surface the threading reads.
+The Flatpak's compat-py313 pin stays parked (issue #13's note stands:
+the new cquarry code carries 3.14-only syntax; the compat branch
+cannot take these commits verbatim).
+
+# v1.8.10 (2026-12-05)
 
 ### cquarry 1.32.0 minimum for pip installs
 

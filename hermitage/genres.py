@@ -17,7 +17,7 @@ from hermitage.database import Book
 # ---------------------------------------------------------------------------
 
 
-def _build_tag_tree(books: list[Book]) -> dict:
+def _build_tag_tree(books: list[Book], sep: str = ".") -> dict:
     """Build a nested dict from dot-separated tags with book counts.
 
     Returns a tree where each node is:
@@ -30,7 +30,7 @@ def _build_tag_tree(books: list[Book]) -> dict:
             tag = tag.strip()
             if not tag:
                 continue
-            parts = tag.split(".")
+            parts = tag.split(sep)
             node = root
             for part in parts:
                 if part not in node["children"]:
@@ -52,16 +52,18 @@ def _exact_counts(books: list[Book]) -> dict[str, int]:
     return counts
 
 
-def _rolled_counts(books: list[Book]) -> dict[str, int]:
-    """Subtree totals per dot-path, via cquarry's tag_rollup.
+def _rolled_counts(books: list[Book], sep: str = ".") -> dict[str, int]:
+    """Subtree totals per path, via cquarry's tag_rollup.
 
     Same numbers _total_count() produced from the tree (own count plus
     everything below it); the derivation now lives in cquarry and is shared
-    with the rest of the ecosystem.
+    with the rest of the ecosystem. ``sep`` is the library's own tags
+    hierarchy separator (cquarry >= 2.12.0, Hermitage #12): the rollup
+    keys and the tree paths must join with the same character.
     """
     from cquarry.helpers import tag_rollup
 
-    return tag_rollup(_exact_counts(books))
+    return tag_rollup(_exact_counts(books), sep=sep)
 
 
 # ---------------------------------------------------------------------------
@@ -94,8 +96,15 @@ class GenreBrowser(Gtk.Box):
         scrolled.set_child(self._clamp)
         self.append(scrolled)
 
-    def populate(self, books: list[Book]):
-        """Build the genre page from the book list."""
+    def populate(self, books: list[Book], separator: str = "."):
+        """Build the genre page from the book list.
+
+        ``separator`` is the library's configured tags hierarchy
+        separator (cquarry >= 2.12.0's ``get_hierarchy_separators()``,
+        Hermitage #12): the tree split, the rollup keys, the child-path
+        joins, and the click-through queries all agree on it. Libraries
+        on the default dot pass the default and nothing changes.
+        """
         # Clear existing content
         while True:
             child = self._content.get_first_child()
@@ -103,8 +112,9 @@ class GenreBrowser(Gtk.Box):
                 break
             self._content.remove(child)
 
-        tree = _build_tag_tree(books)
-        rolled = _rolled_counts(books)
+        self._separator = separator
+        tree = _build_tag_tree(books, separator)
+        rolled = _rolled_counts(books, separator)
 
         # Page header
         header = Gtk.Label(label="Genres", xalign=0)
@@ -208,7 +218,7 @@ class GenreBrowser(Gtk.Box):
 
         for child_name in sorted(node["children"].keys()):
             child_node = node["children"][child_name]
-            child_path = f"{parent_path}.{child_name}"
+            child_path = f"{parent_path}{self._separator}{child_name}"
             if child_node["children"]:
                 branches.append((child_name, child_path, child_node))
             else:

@@ -990,6 +990,10 @@ class HermitageApp(Gtk.Application):
                 books = load_library(db)
                 vl_defs = load_virtual_libraries(db)
                 custom_cols = load_custom_columns(db)
+                # The library's own tags hierarchy separator (cquarry
+                # >= 2.12.0, #12): the genre browser splits, joins, and
+                # queries with it; search picks it up automatically.
+                tag_sep = db.get_hierarchy_separators().get("tags", ".")
                 covers = []
                 for b in books:
                     # Pre-resolved by load_library; the stat stays off the
@@ -1011,7 +1015,13 @@ class HermitageApp(Gtk.Application):
             finally:
                 db.close()
             GLib.idle_add(
-                self._finish_library_load, win, books, vl_defs, custom_cols, covers
+                self._finish_library_load,
+                win,
+                books,
+                vl_defs,
+                custom_cols,
+                covers,
+                tag_sep,
             )
 
         threading.Thread(target=_work, daemon=True).start()
@@ -1047,6 +1057,7 @@ class HermitageApp(Gtk.Application):
         vl_defs: dict[str, str],
         custom_cols,
         covers: list[Path],
+        tag_sep: str = ".",
     ) -> bool:
         """Main-thread continuation: build the UI from the worker's results."""
         if getattr(win, "_load_cancelled", True):
@@ -1180,7 +1191,9 @@ class HermitageApp(Gtk.Application):
         ctrl.connect("key-pressed", _on_key)
         grid.add_controller(ctrl)
 
-    def _build_layout(self, win: Gtk.ApplicationWindow, grid: Gtk.GridView):
+    def _build_layout(
+        self, win: Gtk.ApplicationWindow, grid: Gtk.GridView, tag_sep: str = "."
+    ):
         """Assemble the nested split-view layout."""
         self._wire_typeahead(win, grid)
 
@@ -1191,7 +1204,7 @@ class HermitageApp(Gtk.Application):
 
         # Genre + Series browsers (stacked behind the grid)
         win._genre_browser = GenreBrowser()
-        win._genre_browser.populate(win._books)
+        win._genre_browser.populate(win._books, separator=tag_sep)
 
         win._series_browser = SeriesBrowser()
         win._series_browser.populate(win._books)
