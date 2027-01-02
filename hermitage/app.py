@@ -1070,7 +1070,7 @@ class HermitageApp(Gtk.Application):
         win._codex.set_custom_columns(custom_cols)
 
         grid = self._build_grid(win, books)
-        self._build_layout(win, grid)
+        self._build_layout(win, grid, tag_sep=tag_sep)
         self._wire_search(win)
 
         win._title_widget.set_subtitle(f"{len(books)} books")

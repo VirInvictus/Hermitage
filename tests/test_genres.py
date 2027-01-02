@@ -3,7 +3,9 @@ tag_rollup keys, and the child-path joins all follow the library's
 configured tags hierarchy separator; the dot default is unchanged."""
 
 import unittest
+from unittest import mock
 
+from hermitage.app import HermitageApp
 from hermitage.database import Book
 from hermitage.genres import _build_tag_tree, _rolled_counts
 
@@ -22,6 +24,20 @@ class TestSeparatorThreading(unittest.TestCase):
             )
             for n, tags in enumerate(tag_lists)
         ]
+
+    def test_finish_library_load_forwards_tag_separator(self):
+        app = mock.Mock(spec=HermitageApp)
+        win = mock.Mock(_load_cancelled=False)
+        with (
+            mock.patch("hermitage.app.set_default_scale"),
+            mock.patch("hermitage.app.warm_cache"),
+            mock.patch("hermitage.app.warm_color_cache"),
+        ):
+            HermitageApp._finish_library_load(app, win, [], {}, [], [], tag_sep="/")
+
+        app._build_layout.assert_called_once_with(
+            win, app._build_grid.return_value, tag_sep="/"
+        )
 
     def test_comma_separator_splits_the_tree(self):
         books = self._books(["Fantasy,Epic"], ["Fantasy,Epic"], ["Fantasy,Dark"])
