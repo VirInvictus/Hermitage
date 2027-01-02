@@ -15,7 +15,7 @@
 
 # Hermitage
 
-A visually immersive, local-first media sanctuary for Calibre libraries. Native GTK 4 application, Hyprland-native and equally at home under GNOME, designed to make browsing a 4,000+ item library feel like walking through a curated gallery.
+Hermitage is a native GTK4 desktop browser for Calibre ebook libraries, built for Linux readers who want their collections to feel like a curated gallery. Explore cover art, nested genres, virtual libraries, saved searches and user categories; view book metadata, highlights and reading progress, and open the format you want in your preferred reader. Powered by cquarry, it reads your existing library without editing it or requiring a server, account or cloud service.
 
 Part of a family of Calibre tools; [Which Calibre tool do I need?](https://virinvictus.github.io/calibre-tools/) compares them.
 
