@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "hermitage"
 # Single source of truth for the version is hermitage/__init__.py
 dynamic = ["version"]
-description = "A visually immersive, local-first media sanctuary for Calibre libraries."
+description = "Native GTK4 read-only Calibre library browser: cover gallery, hierarchical genres, virtual libraries, saved searches, annotations, reading progress and format launching. Local-first, powered by cquarry."
 # Hermitage's own code is 3.13-clean (the GNOME 50 Flatpak runtime ships
 # 3.13, so every except-group stays parenthesized). The floor matches it
 # since 1.8.6 (the recorded pip-floor decision, 2026-10-02): dev installs
